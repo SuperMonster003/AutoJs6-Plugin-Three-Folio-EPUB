@@ -1,5 +1,6 @@
 package io.github.supermonster003.autojs6.plugin.three.folio.epub
 
+import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
@@ -31,6 +32,8 @@ internal data class HostAppearance(
     val darkMode: Boolean,
     val themeColorPrimary: Int = AppThemePaletteGenerator.AUTOJS6_FALLBACK_SOURCE,
     val themeColorAccent: Int = AppThemePaletteGenerator.AUTOJS6_FALLBACK_SOURCE,
+    /** The host's policy; the appearance of a screen never carries it. */
+    val followsSystem: Boolean = false,
 ) {
     fun wrap(context: Context): Context {
         // Override appearance only. Copying the complete configuration freezes
@@ -50,6 +53,10 @@ internal data class HostAppearance(
         // 28 while another session reinstalled the host); an unstable one only fails the call.
         @Volatile private var cached: HostAppearance? = null
         @Volatile private var loaded = false
+        @Volatile private var restored = false
+
+        /** Replaced by instrumentation only. */
+        @Volatile internal var reader: (Context) -> HostAppearance? = ::readBlocking
         internal val hasSnapshot: Boolean get() = loaded
         private val refreshing = java.util.concurrent.atomic.AtomicBoolean(false)
         private val listeners = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
@@ -58,6 +65,20 @@ internal data class HostAppearance(
 
         fun read(context: Context): HostAppearance? {
             if (!loaded) refresh(context)
+            return known(context)
+        }
+
+        /**
+         * Before the first read of a process this is the copy the previous process stored, so a cold
+         * start draws its first frame in the last AutoJs6 language, night mode and theme.
+         */
+        private fun known(context: Context): HostAppearance? {
+            if (!restored) synchronized(this) {
+                if (!restored) {
+                    cached = HostAppearanceCopy.load(context)
+                    restored = true
+                }
+            }
             return cached
         }
 
@@ -68,10 +89,12 @@ internal data class HostAppearance(
             if (!refreshing.compareAndSet(false, true)) return
             val app = context.applicationContext
             worker.execute {
-                val latest = readBlocking(app)
-                val changed = latest != cached
+                val previous = known(app)
+                val latest = reader(app)
+                val changed = latest != previous
                 cached = latest
                 loaded = true
+                if (changed) HostAppearanceCopy.store(app, latest)
                 refreshing.set(false)
                 if (changed) main.post { listeners.forEach { it() } }
             }
@@ -99,10 +122,74 @@ internal data class HostAppearance(
                 result.getBoolean("darkModeActive"),
                 AppThemePaletteGenerator.opaque(result.getInt("themeColorPrimary", AppThemePaletteGenerator.AUTOJS6_FALLBACK_SOURCE)),
                 AppThemePaletteGenerator.opaque(result.getInt("themeColorAccent", AppThemePaletteGenerator.AUTOJS6_FALLBACK_SOURCE)),
+                result.getString("darkModePolicy") == "FOLLOW_SYSTEM",
             )
         }
     }
 }
+
+/**
+ * The last host appearance stored for the next process: a cache, not a user choice, so neither a
+ * settings export nor a backup lists it. Pure JVM apart from the preferences.
+ */
+internal object HostAppearanceCopy {
+    const val FILE = "host-appearance"
+    private const val KEY_LANGUAGE_TAG = "languageTag"
+    private const val KEY_DARK_MODE = "darkMode"
+    private const val KEY_THEME_COLOR_PRIMARY = "themeColorPrimary"
+    private const val KEY_THEME_COLOR_ACCENT = "themeColorAccent"
+    private const val KEY_FOLLOWS_SYSTEM = "followsSystem"
+
+    fun entries(appearance: HostAppearance): Map<String, Any> = linkedMapOf(
+        KEY_LANGUAGE_TAG to appearance.languageTag,
+        KEY_DARK_MODE to appearance.darkMode,
+        KEY_THEME_COLOR_PRIMARY to appearance.themeColorPrimary,
+        KEY_THEME_COLOR_ACCENT to appearance.themeColorAccent,
+        KEY_FOLLOWS_SYSTEM to appearance.followsSystem,
+    )
+
+    /** The stored copy, or null when a part is missing or malformed. */
+    fun fromStored(values: Map<String, *>): HostAppearance? {
+        return HostAppearance(
+            languageTag = (values[KEY_LANGUAGE_TAG] as? String)
+                ?.takeIf { Locale.forLanguageTag(it).language.isNotBlank() } ?: return null,
+            darkMode = values[KEY_DARK_MODE] as? Boolean ?: return null,
+            themeColorPrimary = values[KEY_THEME_COLOR_PRIMARY] as? Int ?: return null,
+            themeColorAccent = values[KEY_THEME_COLOR_ACCENT] as? Int ?: return null,
+            followsSystem = values[KEY_FOLLOWS_SYSTEM] as? Boolean ?: return null,
+        )
+    }
+
+    /**
+     * The copy for the first frame of a process. Of an AutoJs6 that follows the system only the
+     * policy is kept: its night mode is the system's now, which may have changed since.
+     */
+    fun load(context: Context): HostAppearance? = runCatching { fromStored(preferences(context).all) }.getOrNull()
+        ?.let { copy -> if (copy.followsSystem) copy.copy(darkMode = systemDark()) else copy }
+
+    /** Stores [appearance]; null clears the copy, so a missing host falls back to the system. */
+    fun store(context: Context, appearance: HostAppearance?) {
+        val editor = preferences(context).edit().clear()
+        appearance?.let(::entries)?.forEach { (key, value) ->
+            when (value) {
+                is Int -> editor.putInt(key, value)
+                is Boolean -> editor.putBoolean(key, value)
+                else -> editor.putString(key, value.toString())
+            }
+        }
+        editor.apply()
+    }
+
+    private fun preferences(context: Context) =
+        (context.applicationContext ?: context).getSharedPreferences(FILE, Context.MODE_PRIVATE)
+}
+
+/**
+ * The night mode of the process: the system's, or the recorded one while there is one. The
+ * configuration of an Activity can still carry the old mode while a recorded one is being replaced.
+ */
+internal fun systemDark(): Boolean = Resources.getSystem().configuration.uiMode and
+    Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
 /** Recreates the plugin's own resource context using the host's resolved language and night mode. */
 abstract class HostAppearanceActivity : AppCompatActivity() {
@@ -122,6 +209,19 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
         if (!userInteracted && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) refreshEffectiveAppearance()
     }
 
+    private val processConfiguration = object : ComponentCallbacks {
+        /**
+         * The process can get its new night mode after a screen was recreated for it, with no further
+         * callback to the screen.
+         */
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) refreshEffectiveAppearance()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
+
     internal lateinit var appPalette: AppThemePalette
         private set
 
@@ -131,6 +231,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
             ?: (Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
 
     override fun attachBaseContext(newBase: Context) {
+        ApplicationNightModeSync.sync(newBase)
         hostAppearance = HostAppearance.read(newBase)
         appAppearance = resolveAppearance(newBase, hostAppearance)
         super.attachBaseContext(appAppearance.wrap(newBase))
@@ -138,6 +239,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         HostAppearance.addListener(hostAppearanceListener)
+        applicationContext.registerComponentCallbacks(processConfiguration)
         delegate.localNightMode = if (appAppearance.darkMode) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         LauncherIcons.normalizeAsync(this)
@@ -171,14 +273,14 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         HostAppearance.removeListener(hostAppearanceListener)
+        applicationContext.unregisterComponentCallbacks(processConfiguration)
         super.onDestroy()
     }
 
     private fun refreshEffectiveAppearance() {
         if (recreationRequested || isFinishing || isDestroyed || appearanceDialogs.keys.any { it.isShowing }) return
         val latest = HostAppearance.read(this)
-        val systemDark = Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        val readerNightChanged = this is EpubReaderActivity && (latest?.darkMode ?: systemDark) != hostDarkMode
+        val readerNightChanged = this is EpubReaderActivity && (latest?.darkMode ?: systemDark()) != hostDarkMode
         if (readerNightChanged || resolveAppearance(this, latest) != appAppearance ||
             AppPreferenceStore(this).appearanceRevision() != preferenceRevision ||
             ThemePreferenceStore(this).revision() != themeRevision
@@ -187,7 +289,16 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
             recreate()
         } else {
             hostAppearance = latest
+            // A process started under a recorded night mode sees that mode as the system's, so AutoJs6
+            // beginning to follow the system looks like no change until the new mode is recorded.
+            ApplicationNightModeSync.sync(this)
         }
+    }
+
+    /** A changed appearance reaches the system before the relaunch, so both land together. */
+    override fun recreate() {
+        ApplicationNightModeSync.sync(this)
+        super.recreate()
     }
 
     override fun onContentChanged() {

@@ -308,6 +308,12 @@ ROADMAP.md tracks every milestone as a checkable list with acceptance criteria a
 
 ******
 
+#### v2.1.4
+
+_2026/12/01_
+
+- `Fix` When the plugin appearance differs from the system (for example a light system with the plugin following a dark AutoJs6), a cold start first showed the system's night mode and language and then jumped to the plugin's. The plugin now remembers the last AutoJs6 language, night mode and theme color, so the first screen of a cold start already uses them; on Android 12 and later it also tells the system its appearance, so from the second start after installation the splash screen uses it right away too (on Android 11 and earlier the splash screen still follows the system)
+
 #### v2.1.3
 
 _2026/11/19_
@@ -323,12 +329,6 @@ _2026/11/07_
 
 - `Fix` In the AutoJs6 file manager, the option of this plugin for reading a book no longer shows the plugin name instead of its translated name in other interface languages
 - `Improvement` In the English interface, the option of this plugin for reading a book in the AutoJs6 file manager is now "Read EPUB" instead of having the same name as the submenu "3-Folio EPUB"
-
-#### v2.1.1
-
-_2026/11/07_
-
-- `Improvement` The AutoJs6 file manager groups the menu options of this plugin under the submenu "3-Folio EPUB", named as in the Plugin Center (requires AutoJs6 6.8.1 or later)
 
 ##### For more release history
 

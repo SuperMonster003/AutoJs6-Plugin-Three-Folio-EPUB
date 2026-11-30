@@ -308,6 +308,12 @@ ROADMAP.md registra cada hito como una lista marcable con criterios de aceptaci�
 
 ******
 
+#### v2.1.4
+
+_2026/12/01_
+
+- `Corrección` Cuando la apariencia del plugin no coincidía con la del sistema (por ejemplo, un sistema claro con el plugin siguiendo un AutoJs6 oscuro), un arranque en frío mostraba primero el modo y el idioma del sistema y luego saltaba a los del plugin. Ahora el plugin recuerda el último idioma, modo y color de tema de AutoJs6, así que la primera pantalla de un arranque en frío ya los usa; en Android 12 y posteriores además comunica su apariencia al sistema, así que desde el segundo inicio después de instalarlo la pantalla de inicio también la usa desde el principio (en Android 11 y anteriores la pantalla de inicio sigue al sistema)
+
 #### v2.1.3
 
 _2026/11/19_
@@ -323,12 +329,6 @@ _2026/11/07_
 
 - `Corrección` En el administrador de archivos de AutoJs6, la opción "Leer EPUB" de este plugin ya no aparece como "3-Folio EPUB" en los demás idiomas de la interfaz
 - `Mejora` En la interfaz en inglés, la opción de lectura de este plugin en el administrador de archivos de AutoJs6 se llama ahora "Read EPUB" en lugar de tener el mismo nombre que el submenú "3-Folio EPUB"
-
-#### v2.1.1
-
-_2026/11/07_
-
-- `Mejora` El administrador de archivos de AutoJs6 agrupa las opciones de menú de este plugin en el submenú "3-Folio EPUB", con el mismo nombre que en el Centro de plugins (requiere AutoJs6 6.8.1 o posterior)
 
 ##### Para consultar más historial de versiones
 

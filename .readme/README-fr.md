@@ -308,6 +308,12 @@ ROADMAP.md suit chaque jalon sous forme de liste à cocher avec critères d'acce
 
 ******
 
+#### v2.1.4
+
+_2026/12/01_
+
+- `Correctif` Lorsque l'apparence du plugin diffère de celle du système (par exemple un système clair et le plugin qui suit un AutoJs6 sombre), un démarrage à froid affichait d'abord le mode et la langue du système, puis basculait vers ceux du plugin. Le plugin retient désormais la dernière langue, le dernier mode et la dernière couleur de thème d'AutoJs6, si bien que le premier écran d'un démarrage à froid les utilise déjà; sur Android 12 et versions ultérieures, il indique aussi son apparence au système, si bien qu'à partir du deuxième lancement après l'installation l'écran de démarrage l'utilise d'emblée (sur Android 11 et versions antérieures, l'écran de démarrage suit toujours le système)
+
 #### v2.1.3
 
 _2026/11/19_
@@ -323,12 +329,6 @@ _2026/11/07_
 
 - `Correctif` Dans le gestionnaire de fichiers d'AutoJs6, l'option "Lire l'EPUB" de ce plugin ne s'affiche plus sous la forme "3-Folio EPUB" dans les autres langues de l'interface
 - `Amélioration` Dans l'interface en anglais, l'option de lecture de ce plugin dans le gestionnaire de fichiers d'AutoJs6 s'appelle désormais "Read EPUB" au lieu de porter le même nom que le sous-menu "3-Folio EPUB"
-
-#### v2.1.1
-
-_2026/11/07_
-
-- `Amélioration` Le gestionnaire de fichiers d'AutoJs6 regroupe les options de menu de ce plugin dans le sous-menu "3-Folio EPUB", nommé comme dans le Centre des plugins (AutoJs6 6.8.1 ou ultérieur requis)
 
 ##### Pour plus d'historique des versions
 
