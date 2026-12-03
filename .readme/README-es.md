@@ -310,9 +310,11 @@ ROADMAP.md registra cada hito como una lista marcable con criterios de aceptaci�
 
 #### v2.1.4
 
-_2026/12/01_
+_2026/12/03_
 
 - `Corrección` Cuando la apariencia del plugin no coincidía con la del sistema (por ejemplo, un sistema claro con el plugin siguiendo un AutoJs6 oscuro), un arranque en frío mostraba primero el modo y el idioma del sistema y luego saltaba a los del plugin. Ahora el plugin recuerda el último idioma, modo y color de tema de AutoJs6, así que la primera pantalla de un arranque en frío ya los usa; en Android 12 y posteriores además comunica su apariencia al sistema, así que desde el segundo inicio después de instalarlo la pantalla de inicio también la usa desde el principio (en Android 11 y anteriores la pantalla de inicio sigue al sistema)
+- `Corrección` En modo claro, los menús desplegables de las barras de herramientas de la pantalla principal y del lector mostraban texto blanco sobre fondo claro y apenas se leían; en modo oscuro, las casillas y los botones de opción marcados del menú desplegable del lector eran demasiado oscuros. Ahora los menús usan colores neutros de fondo y de texto, y los controles marcados usan el verde azulado del plugin
+- `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
 
 #### v2.1.3
 
