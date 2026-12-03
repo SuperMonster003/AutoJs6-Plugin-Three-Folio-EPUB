@@ -310,7 +310,7 @@ ROADMAP.md tracks every milestone as a checkable list with acceptance criteria a
 
 #### v2.1.4
 
-_2026/12/03_
+_2026/12/04_
 
 - `Fix` When the plugin appearance differs from the system (for example a light system with the plugin following a dark AutoJs6), a cold start first showed the system's night mode and language and then jumped to the plugin's. The plugin now remembers the last AutoJs6 language, night mode and theme color, so the first screen of a cold start already uses them; on Android 12 and later it also tells the system its appearance, so from the second start after installation the splash screen uses it right away too (on Android 11 and earlier the splash screen still follows the system)
 - `Fix` In light mode the overflow menus of the main screen and reader toolbars showed white text on a light background and were hard to read; in dark mode the checked boxes and radio buttons of the reader's overflow menu were too dark. The menus now use neutral background and text colors, and checked controls use the plugin's teal

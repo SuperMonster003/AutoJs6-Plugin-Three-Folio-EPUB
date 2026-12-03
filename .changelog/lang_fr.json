@@ -6,7 +6,7 @@
   "changelog_label_dependency": "Dépendance",
   "$data": {
     "v2.1.4": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "Lorsque l'apparence du plugin diffère de celle du système (par exemple un système clair et le plugin qui suit un AutoJs6 sombre), un démarrage à froid affichait d'abord le mode et la langue du système, puis basculait vers ceux du plugin. Le plugin retient désormais la dernière langue, le dernier mode et la dernière couleur de thème d'AutoJs6, si bien que le premier écran d'un démarrage à froid les utilise déjà; sur Android 12 et versions ultérieures, il indique aussi son apparence au système, si bien qu'à partir du deuxième lancement après l'installation l'écran de démarrage l'utilise d'emblée (sur Android 11 et versions antérieures, l'écran de démarrage suit toujours le système)",
         "En mode clair, les menus déroulants des barres d'outils de l'écran principal et du lecteur affichaient du texte blanc sur fond clair, presque illisible; en mode sombre, les cases cochées et les boutons radio du menu déroulant du lecteur étaient trop sombres. Les menus utilisent désormais des couleurs de fond et de texte neutres, et les contrôles cochés la couleur sarcelle du plugin"
