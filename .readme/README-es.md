@@ -137,7 +137,7 @@ Tomadas en un teléfono con los libros de muestra generados en `docs/fixtures` (
 
 ******
 
-AutoJs6 6.8.0 añade el módulo global `epub` (alias `$epub`), al que sirve este complemento: lea un libro sin abrir el lector, o abra el lector y sígalo desde un script. AutoJs6 incluye tres scripts de ejemplo en `Ejemplos > Libros electrónicos`, y la referencia está en la [documentación de AutoJs6](https://docs.autojs6.com/#/epub):
+AutoJs6 6.8.0 añade el módulo global `epub` (alias `$epub`), al que sirve este complemento: lea un libro sin abrir el lector, o abra el lector y sígalo desde un script. AutoJs6 incluye tres scripts de ejemplo en `Ejemplos > Libros electrónicos`, y la referencia está en la [documentación de AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub):
 
 Metadatos, índice y texto de los capítulos:
 
@@ -389,8 +389,8 @@ Gracias a los desarrolladores de [Readium Kotlin Toolkit](https://github.com/rea
 
 ******
 
-- Documentación de AutoJs6: https://docs.autojs6.com
-- Referencia de la API de scripts `epub`: https://docs.autojs6.com/#/epub
+- Documentación de AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Referencia de la API de scripts `epub`: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - Especificación EPUB 3.3: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - Avisos de terceros: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

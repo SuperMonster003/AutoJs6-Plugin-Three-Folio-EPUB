@@ -18,7 +18,7 @@ class MarkdownLiteTest {
         ###### 2026/09/19
 
         * `Feature` A **primary** button for `.epub` files
-          - nested detail, see [the docs](https://docs.autojs6.com) now
+          - nested detail, see [the docs](https://supermonster003.github.io/AutoJs6-Documentation) now
         * `Fix` plain
         A paragraph line
         continued here.
@@ -47,7 +47,7 @@ class MarkdownLiteTest {
         assertEquals(
             MarkdownBlock.Bullet(
                 1,
-                listOf(MarkdownInline.Text("nested detail, see "), MarkdownInline.Link("the docs", "https://docs.autojs6.com"), MarkdownInline.Text(" now")),
+                listOf(MarkdownInline.Text("nested detail, see "), MarkdownInline.Link("the docs", "https://supermonster003.github.io/AutoJs6-Documentation"), MarkdownInline.Text(" now")),
             ),
             blocks[6],
         )

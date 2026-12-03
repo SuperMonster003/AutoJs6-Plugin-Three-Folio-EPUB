@@ -70,4 +70,4 @@ session.on('close', e => console.log('closed:', e.reason));
 
 Плагин не загружает книги и данные чтения на серверы; он выходит в сеть, только если книга ссылается на удаленные ресурсы или вы касаетесь "Проверить обновления". Книги могут содержать скрипты, поэтому открывайте только книги, которым доверяете.
 
-Полный API скриптов описан в [документации AutoJs6](https://docs.autojs6.com/#/epub), подробнее на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).
+Полный API скриптов описан в [документации AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub), подробнее на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).

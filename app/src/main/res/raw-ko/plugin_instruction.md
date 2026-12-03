@@ -70,4 +70,4 @@ AutoJs6가 버전 요구 사항을 충족하고 이 플러그인이 "플러그�
 
 이 플러그인은 책이나 읽기 데이터를 업로드하지 않습니다. 책이 원격 리소스를 참조하거나 "업데이트 확인"을 탭할 때만 네트워크에 연결합니다. 책에는 스크립트가 들어 있을 수 있으니 신뢰할 수 있는 책만 여세요.
 
-전체 스크립트 API는 [AutoJs6 문서](https://docs.autojs6.com/#/epub)를, 자세한 내용은 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB)를 참고하세요.
+전체 스크립트 API는 [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/epub)를, 자세한 내용은 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB)를 참고하세요.

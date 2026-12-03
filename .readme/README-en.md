@@ -137,7 +137,7 @@ Taken on a phone from the sample books generated in `docs/fixtures` (no third-pa
 
 ******
 
-AutoJs6 6.8.0 adds the global `epub` module (alias `$epub`), which this plugin serves: read a book without opening the reader, or open the reader and follow it from a script. AutoJs6 ships three sample scripts under `Samples > E-books`, and the reference is in the [AutoJs6 documentation](https://docs.autojs6.com/#/epub):
+AutoJs6 6.8.0 adds the global `epub` module (alias `$epub`), which this plugin serves: read a book without opening the reader, or open the reader and follow it from a script. AutoJs6 ships three sample scripts under `Samples > E-books`, and the reference is in the [AutoJs6 documentation](https://supermonster003.github.io/AutoJs6-Documentation/#/epub):
 
 Metadata, table of contents and chapter text:
 
@@ -389,8 +389,8 @@ Thanks to [Readium Kotlin Toolkit](https://github.com/readium/kotlin-toolkit), [
 
 ******
 
-- AutoJs6 documentation: https://docs.autojs6.com
-- `epub` script API reference: https://docs.autojs6.com/#/epub
+- AutoJs6 documentation: https://supermonster003.github.io/AutoJs6-Documentation
+- `epub` script API reference: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - EPUB 3.3 specification: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - Third-party notices: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

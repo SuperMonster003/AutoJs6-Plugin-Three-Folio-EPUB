@@ -70,4 +70,4 @@ Vérifiez que le moteur de synthèse vocale du système dispose des données voc
 
 Ce plugin n'envoie jamais les livres ni les données de lecture; il ne se connecte que lorsqu'un livre fait référence à des ressources distantes ou que vous touchez "Rechercher des mises à jour". Les livres peuvent contenir des scripts, n'ouvrez donc que des livres de confiance.
 
-Consultez la [documentation d'AutoJs6](https://docs.autojs6.com/#/epub) pour l'API de script complète, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) pour plus de détails.
+Consultez la [documentation d'AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) pour l'API de script complète, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) pour plus de détails.

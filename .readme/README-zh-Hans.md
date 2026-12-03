@@ -137,7 +137,7 @@
 
 ******
 
-AutoJs6 6.8.0 新增全局模块 `epub` (别名 `$epub`), 由本插件提供服务: 不打开阅读器即可读取书籍, 也可以从脚本打开阅读器并跟踪阅读位置. AutoJs6 在 `示例 > 电子书` 下附带三份示例脚本, 完整参考见 [AutoJs6 文档](https://docs.autojs6.com/#/epub):
+AutoJs6 6.8.0 新增全局模块 `epub` (别名 `$epub`), 由本插件提供服务: 不打开阅读器即可读取书籍, 也可以从脚本打开阅读器并跟踪阅读位置. AutoJs6 在 `示例 > 电子书` 下附带三份示例脚本, 完整参考见 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/epub):
 
 元数据, 目录与章节文本:
 
@@ -389,8 +389,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 文档: https://docs.autojs6.com
-- `epub` 脚本 API 参考: https://docs.autojs6.com/#/epub
+- AutoJs6 文档: https://supermonster003.github.io/AutoJs6-Documentation
+- `epub` 脚本 API 参考: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - EPUB 3.3 规范: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - 第三方声明: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

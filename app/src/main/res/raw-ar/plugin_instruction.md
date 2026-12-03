@@ -70,4 +70,4 @@ session.on('close', e => console.log('closed:', e.reason));
 
 لا ترفع هذه الإضافة الكتب أو بيانات القراءة أبدا; ولا تتصل بالشبكة إلا عندما يشير كتاب إلى موارد بعيدة أو عندما تنقر على "التحقق من التحديثات". وقد تحتوي الكتب على سكربتات, لذا افتح الكتب الموثوقة فقط.
 
-راجع [توثيق AutoJs6](https://docs.autojs6.com/#/epub) للاطلاع على واجهة السكربتات الكاملة, و[صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) لمزيد من التفاصيل.
+راجع [توثيق AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) للاطلاع على واجهة السكربتات الكاملة, و[صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) لمزيد من التفاصيل.

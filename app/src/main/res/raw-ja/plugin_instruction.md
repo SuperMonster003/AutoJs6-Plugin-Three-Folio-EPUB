@@ -70,4 +70,4 @@ AutoJs6 がバージョン要件を満たし, 本プラグインが "プラグ�
 
 本プラグインが本や読書データをアップロードすることはありません. ネットワークを使うのは, 本がリモートのリソースを参照するときと, "更新を確認" をタップしたときだけです. 本にはスクリプトが含まれることがあるため, 信頼できる本だけを開いてください.
 
-スクリプト API の全体は [AutoJs6 ドキュメント](https://docs.autojs6.com/#/epub) を, 詳しくは [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) をご覧ください.
+スクリプト API の全体は [AutoJs6 ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) を, 詳しくは [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) をご覧ください.

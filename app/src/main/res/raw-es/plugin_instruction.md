@@ -70,4 +70,4 @@ Comprueba que el motor de texto a voz del sistema tiene datos de voz para el idi
 
 Este plugin nunca sube libros ni datos de lectura; solo se conecta cuando un libro hace referencia a recursos remotos o cuando tocas "Buscar actualizaciones". Los libros pueden contener scripts, así que abre solo libros de confianza.
 
-Consulta la [documentación de AutoJs6](https://docs.autojs6.com/#/epub) para la API de scripts completa, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) para más detalles.
+Consulta la [documentación de AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) para la API de scripts completa, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) para más detalles.

@@ -137,7 +137,7 @@
 
 ******
 
-يضيف AutoJs6 6.8.0 الوحدة العامة `epub` (الاسم البديل `$epub`) التي تخدمها هذه الإضافة: اقرأ كتابا دون فتح القارئ, أو افتح القارئ وتابعه من نص برمجي. يرفق AutoJs6 ثلاثة نصوص برمجية نموذجية تحت `الأمثلة > الكتب الإلكترونية`, والمرجع في [وثائق AutoJs6](https://docs.autojs6.com/#/epub):
+يضيف AutoJs6 6.8.0 الوحدة العامة `epub` (الاسم البديل `$epub`) التي تخدمها هذه الإضافة: اقرأ كتابا دون فتح القارئ, أو افتح القارئ وتابعه من نص برمجي. يرفق AutoJs6 ثلاثة نصوص برمجية نموذجية تحت `الأمثلة > الكتب الإلكترونية`, والمرجع في [وثائق AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub):
 
 البيانات الوصفية وجدول المحتويات ونص الفصول:
 
@@ -389,8 +389,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- وثائق AutoJs6: https://docs.autojs6.com
-- مرجع واجهة البرمجة النصية `epub`: https://docs.autojs6.com/#/epub
+- وثائق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- مرجع واجهة البرمجة النصية `epub`: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - مواصفة EPUB 3.3: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - إشعارات الطرف الثالث: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

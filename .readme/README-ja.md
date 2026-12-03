@@ -137,7 +137,7 @@
 
 ******
 
-AutoJs6 6.8.0 はグローバルモジュール `epub` (別名 `$epub`) を追加し, このプラグインがそれに応えます: リーダーを開かずに本を読み取ることも, スクリプトからリーダーを開いて位置を追うこともできます. AutoJs6 には `サンプル > 電子書籍` の下に 3 つのサンプルスクリプトが同梱され, リファレンスは [AutoJs6 ドキュメント](https://docs.autojs6.com/#/epub) にあります:
+AutoJs6 6.8.0 はグローバルモジュール `epub` (別名 `$epub`) を追加し, このプラグインがそれに応えます: リーダーを開かずに本を読み取ることも, スクリプトからリーダーを開いて位置を追うこともできます. AutoJs6 には `サンプル > 電子書籍` の下に 3 つのサンプルスクリプトが同梱され, リファレンスは [AutoJs6 ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) にあります:
 
 メタデータ, 目次, 章テキスト:
 
@@ -389,8 +389,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 ドキュメント: https://docs.autojs6.com
-- `epub` スクリプト API リファレンス: https://docs.autojs6.com/#/epub
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
+- `epub` スクリプト API リファレンス: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - EPUB 3.3 仕様: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - サードパーティ通知: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

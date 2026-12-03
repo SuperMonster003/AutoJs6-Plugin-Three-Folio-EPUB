@@ -137,7 +137,7 @@
 
 ******
 
-AutoJs6 6.8.0은 전역 모듈 `epub` (별칭 `$epub`)을 추가하며 이 플러그인이 그 요청을 처리합니다: 리더를 열지 않고 책을 읽거나, 스크립트에서 리더를 열고 위치를 따라갈 수 있습니다. AutoJs6에는 `샘플 > 전자책` 아래에 샘플 스크립트 세 개가 들어 있고, 참조 문서는 [AutoJs6 문서](https://docs.autojs6.com/#/epub)에 있습니다:
+AutoJs6 6.8.0은 전역 모듈 `epub` (별칭 `$epub`)을 추가하며 이 플러그인이 그 요청을 처리합니다: 리더를 열지 않고 책을 읽거나, 스크립트에서 리더를 열고 위치를 따라갈 수 있습니다. AutoJs6에는 `샘플 > 전자책` 아래에 샘플 스크립트 세 개가 들어 있고, 참조 문서는 [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/epub)에 있습니다:
 
 메타데이터, 목차, 장 텍스트:
 
@@ -389,8 +389,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 문서: https://docs.autojs6.com
-- `epub` 스크립트 API 참조: https://docs.autojs6.com/#/epub
+- AutoJs6 문서: https://supermonster003.github.io/AutoJs6-Documentation
+- `epub` 스크립트 API 참조: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - EPUB 3.3 명세: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - 서드파티 고지: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

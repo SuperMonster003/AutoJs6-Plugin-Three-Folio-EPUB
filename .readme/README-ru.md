@@ -137,7 +137,7 @@
 
 ******
 
-AutoJs6 6.8.0 добавляет глобальный модуль `epub` (псевдоним `$epub`), который обслуживает этот плагин: читайте книгу, не открывая читалку, или откройте читалку из скрипта и следите за позицией. AutoJs6 поставляет три примера скриптов в `Примеры > Электронные книги`, а справочник находится в [документации AutoJs6](https://docs.autojs6.com/#/epub):
+AutoJs6 6.8.0 добавляет глобальный модуль `epub` (псевдоним `$epub`), который обслуживает этот плагин: читайте книгу, не открывая читалку, или откройте читалку из скрипта и следите за позицией. AutoJs6 поставляет три примера скриптов в `Примеры > Электронные книги`, а справочник находится в [документации AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/epub):
 
 Метаданные, оглавление и текст глав:
 
@@ -389,8 +389,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- Документация AutoJs6: https://docs.autojs6.com
-- Справочник скриптового API `epub`: https://docs.autojs6.com/#/epub
+- Документация AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Справочник скриптового API `epub`: https://supermonster003.github.io/AutoJs6-Documentation/#/epub
 - Спецификация EPUB 3.3: https://www.w3.org/TR/epub-33/
 - Readium Kotlin Toolkit: https://github.com/readium/kotlin-toolkit
 - Уведомления о сторонних компонентах: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB/blob/master/THIRD_PARTY_NOTICES.md

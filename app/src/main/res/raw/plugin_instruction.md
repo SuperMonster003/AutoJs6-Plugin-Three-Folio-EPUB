@@ -70,4 +70,4 @@ Make sure the system text-to-speech engine has voice data for the book language,
 
 This plugin never uploads books or reading data; it goes online only when a book references remote resources or when you tap "Check for updates". Books can contain scripts, so open only books you trust.
 
-See the [AutoJs6 documentation](https://docs.autojs6.com/#/epub) for the full script API, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) for more details.
+See the [AutoJs6 documentation](https://supermonster003.github.io/AutoJs6-Documentation/#/epub) for the full script API, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB) for more details.

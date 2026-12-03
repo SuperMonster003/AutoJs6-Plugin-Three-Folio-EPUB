@@ -70,4 +70,4 @@ session.on('close', e => console.log('closed:', e.reason));
 
 本插件不上传书籍或阅读数据; 只有书籍引用远程资源, 或点按 "检查更新" 时才会联网. 书籍中可能包含脚本, 请只打开可信任的书籍.
 
-完整的脚本接口见 [AutoJs6 文档](https://docs.autojs6.com/#/epub), 更多说明见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).
+完整的脚本接口见 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/epub), 更多说明见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).

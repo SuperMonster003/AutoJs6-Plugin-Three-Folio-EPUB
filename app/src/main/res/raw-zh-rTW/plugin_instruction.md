@@ -70,4 +70,4 @@ session.on('close', e => console.log('closed:', e.reason));
 
 本外掛不上傳書籍或閱讀資料; 只有書籍引用遠端資源, 或點按 "檢查更新" 時才會連網. 書籍中可能包含指令碼, 請只開啟可信任的書籍.
 
-完整的指令碼介面見 [AutoJs6 文件](https://docs.autojs6.com/#/epub), 更多說明請見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).
+完整的指令碼介面見 [AutoJs6 文件](https://supermonster003.github.io/AutoJs6-Documentation/#/epub), 更多說明請見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Folio-EPUB).
